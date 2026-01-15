@@ -25,5 +25,6 @@ Q                - Выход
 ```bash
 git clone https://github.com/Pahanch1k1/Labirint.git
 cd Labirint
-python main.py
+g++ main.cpp labirint.cpp -o program
+./program
 ```
