@@ -88,7 +88,7 @@ void Maze::generate(int r, int c) {
     int attempts = 0;
     const int MAX_ATTEMPTS = 20;
     
-    // Генератор случайных чисел
+
     mt19937 gen(time(nullptr));
     uniform_int_distribution<> dis(0, 99);
     
@@ -97,7 +97,7 @@ void Maze::generate(int r, int c) {
         cols = c;
         grid.resize(r, vector<char>(c, '.'));
         
-        // Генерируем лабиринт
+
         for (int i = 0; i < r; i++) {
             for (int j = 0; j < c; j++) {
                 // 25% вероятность стен
@@ -109,7 +109,7 @@ void Maze::generate(int r, int c) {
             }
         }
         
-        // Границы - стены
+    
         for (int i = 0; i < r; i++) {
             grid[i][0] = '#';
             grid[i][c-1] = '#';
@@ -119,15 +119,15 @@ void Maze::generate(int r, int c) {
             grid[r-1][j] = '#';
         }
         
-        // Простые позиции для старта и выхода
+      
         start = make_pair(1, 1);
         exit = make_pair(r-2, c-2);
         
-        // Гарантируем, что старт и выход свободны
+      
         grid[start.first][start.second] = 'S';
         grid[exit.first][exit.second] = 'E';
         
-        // Гарантируем проходимость вокруг старта и выхода
+       
         int dx[] = {-1, 0, 1, 0}, dy[] = {0, 1, 0, -1};
         for (int d = 0; d < 4; d++) {
             int nx = start.first + dx[d], ny = start.second + dy[d];
@@ -142,7 +142,7 @@ void Maze::generate(int r, int c) {
         
         attempts++;
         if (attempts > MAX_ATTEMPTS) {
-            // Создаем простой гарантированно проходимый лабиринт
+          
             grid = vector<vector<char>>(r, vector<char>(c, '#'));
             for (int i = 1; i < r-1; i++) {
                 for (int j = 1; j < c-1; j++) {
@@ -257,14 +257,14 @@ void Maze::play() {
         return;
     }
     
-    // Копия лабиринта для игры
+   
     auto gameGrid = grid;
     auto playerPos = start;
     int steps = 0;
     char move;
     
     while (true) {
-        // Показываем текущее состояние
+   
         cout << '\n';
         for (int i = 0; i < rows; i++) {
             for (int j = 0; j < cols; j++) {
